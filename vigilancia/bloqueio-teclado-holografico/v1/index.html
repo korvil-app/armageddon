@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- KORVIL armagedom-bloqueio-teclado v1 postagem 2026-12-31 -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARMAGEDOM — Trava de Bloqueio do Teclado Holográfico</title>
+<style>body{margin:0;background:#000;color:#dbeafe;font-family:system-ui,sans-serif;padding:16px}h1{color:#38bdf8;font-size:20px}button{background:#082f49;color:#bae6fd;border:1px solid #38bdf8;border-radius:10px;padding:12px 16px;margin:6px 6px 6px 0;font-size:16px}#trava{border:2px solid #0369a1;border-radius:16px;padding:24px;text-align:center;font-size:22px;color:#7dd3fc}a{color:#38bdf8}li{margin:4px 0}</style>
+</head><body>
+<h1>ARMAGEDOM · Trava de bloqueio</h1>
+<p>Só a trava fica aqui. Teclado no Sistema K, ativação/sincronização no K-O.R. Celular bloqueado continua bloqueado: só o teclado pode aparecer por cima, e só com o comando completo.</p>
+<div id="trava">🔒 BLOQUEADO</div>
+<p>Simular o sinal vindo do K-O.R:</p>
+<button data-sinal="completo-abrir">Comando completo: abrir</button>
+<button data-sinal="incompleto">Só passar / tampar / bolso</button>
+<button data-sinal="mao-errada">Mão não reconhecida</button>
+<button data-sinal="completo-fechar">Comando completo: fechar</button>
+<ul id="alertas"></ul>
+<p><a href="https://korvil-app.github.io/sistemak/tecnologia/acessibilidade/teclado-holografico/v1/">Teclado (Sistema K)</a> ·
+<a href="https://korvil-app.github.io/kor/gesto/teclado-holografico-ativacao/v1/">Ativação/sincronização (K-O.R)</a></p>
+<button id="baixar">Baixar arquivo completo</button><button id="copiar">Copiar código completo</button>
+<script>
+const trava=document.getElementById('trava'),alertas=document.getElementById('alertas');
+function registra(t){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('pt-BR')+' — '+t;alertas.prepend(li)}
+document.querySelectorAll('[data-sinal]').forEach(b=>b.onclick=()=>{const s=b.dataset.sinal;
+if(s==='completo-abrir'){trava.textContent='⌨️ SÓ O TECLADO LIBERADO (resto bloqueado)';registra('Comando completo reconhecido: liberou só o teclado.')}
+else if(s==='completo-fechar'){trava.textContent='🔒 BLOQUEADO';registra('Fechou: voltou ao bloqueio normal.')}
+else{trava.textContent='🔒 BLOQUEADO';registra('Negado: '+(s==='mao-errada'?'mão não reconhecida.':'sem comando completo (passar/tampar/bolso não ativa).'))}});
+document.getElementById('baixar').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'}));a.download='armagedom-bloqueio-teclado.html';a.click()};
+document.getElementById('copiar').onclick=async()=>{try{await navigator.clipboard.writeText('<!doctype html>\n'+document.documentElement.outerHTML);registra('Código completo copiado.')}catch(e){registra('Cópia não liberada; use baixar.')}};
+</script></body></html>
