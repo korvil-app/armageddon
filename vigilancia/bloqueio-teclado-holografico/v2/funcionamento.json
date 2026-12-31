@@ -1,0 +1,13 @@
+{
+  "nome": "armagedom-bloqueio-teclado",
+  "versao": "v2",
+  "marcador": "armagedom-bloqueio-teclado v2 pareamento postagem 2026-12-31",
+  "dono": "ARMAGEDOM",
+  "local": "vigilancia/bloqueio-teclado-holografico/v2/",
+  "pareamento": {
+    "fluxo": "senha uma vez -> link -> recebedor so aceita",
+    "permanente_para_sempre": false,
+    "precisa": "servidor/sistema KORVIL"
+  },
+  "teste_moto_g15": "pendente"
+}
